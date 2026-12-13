@@ -49,7 +49,8 @@ def gh(path, data=None):
         req.data = json.dumps(data).encode()
     try:
         with urllib.request.urlopen(req) as r:
-            return r.status, json.loads(r.read())
+            body = r.read()
+            return r.status, json.loads(body) if body else {}
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read() or b"{}")
 
