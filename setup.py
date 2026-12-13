@@ -1,14 +1,37 @@
 """One-time interactive setup for watcher.py. Run: python setup.py"""
 import json, os, subprocess, sys, urllib.request
+try:  # use the Windows certificate store (antivirus/proxy HTTPS inspection breaks Python's own CA bundle)
+    import truststore; truststore.inject_into_ssl()
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "truststore"])
+    import truststore; truststore.inject_into_ssl()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OWNER, REPO_NAME = "Varuun-IIT", "ga6"   # existing public repo https://github.com/Varuun-IIT/ga6
 
+def parse_user(text):
+    text = text.strip().strip("﻿")
+    for _ in range(2):  # handles both raw JSON and a quoted/double-encoded string
+        text = json.loads(text) if isinstance(text, str) else text
+    if not isinstance(text, dict) or not text.get("email") or not text.get("quizSign"):
+        raise ValueError("JSON has no email/quizSign - are you signed in on the GA6 page?")
+    return text
+
 print("""Step 1: open https://exam.sanand.workers.dev/tds-2026-09-ga6 in your browser (signed in),
-press F12 -> Console, run:   copy(localStorage.user)
-then paste here and press Enter:""")
-user = json.loads(input("> ").strip())
+press F12 -> Console, type:   copy(localStorage.user)   and press Enter.
+Then come back here and just press Enter (I read it from the clipboard).""")
+while True:
+    typed = input("> ").strip()
+    src = typed or subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"],
+                                  capture_output=True, text=True, encoding="utf-8").stdout
+    try:
+        user = parse_user(src)
+        break
+    except Exception as e:
+        print(f"  Could not read it ({type(e).__name__}: {e}).")
+        print(f"  Got {len(src)} chars starting with: {src[:12]!r}. Run copy(localStorage.user) again, then press Enter.")
 cfg = {"email": user["email"], "quizSign": user["quizSign"]}
+print("  OK, signed in as", user["email"])
 
 print("\nStep 2: getting your GitHub token from Git Credential Manager (a sign-in window may pop up)...")
 print(f"   If asked, sign in as {OWNER} (not another GitHub account).")

@@ -11,6 +11,10 @@ Secrets live in config.json (never copied into the repo). Run: python watcher.py
 """
 import ctypes, datetime as dt, glob, json, os, re, subprocess, sys, time
 import urllib.parse, urllib.request
+try:  # use the OS certificate store (fixes CERTIFICATE_VERIFY_FAILED behind antivirus HTTPS inspection)
+    import truststore; truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CI = bool(os.environ.get("GITHUB_ACTIONS"))
