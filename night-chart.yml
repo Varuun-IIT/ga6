@@ -1,0 +1,54 @@
+# GA6 "The chart without a CSV" watcher, running on GitHub Actions.
+# One job at a time (concurrency); each polls for ~5h20m, then the queued next run takes over.
+name: night-chart-watcher
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # hourly; extra triggers just queue behind the running job
+  workflow_dispatch:
+
+concurrency:
+  group: night-chart
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GA6_EMAIL: ${{ secrets.GA6_EMAIL }}
+      GA6_QUIZSIGN: ${{ secrets.GA6_QUIZSIGN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      MAX_IDLE_RUNTIME: "19200"   # 5h20m idle polling, leaves ~35 min to finish an open window
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright, Chromium and Claude Code
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+      - name: Git identity
+        run: |
+          git config user.name "ga6-night-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Watch for the chart
+        run: python agent/watcher.py
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watcher-log-${{ github.run_id }}
+          path: ${{ runner.temp }}/work/watcher.log
+          retention-days: 7

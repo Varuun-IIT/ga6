@@ -1,0 +1,5 @@
+config.json
+work/
+watcher.log
+ga6-repo/
+__pycache__/
