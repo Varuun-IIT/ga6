@@ -1,3 +1,3 @@
-1. Open <CHART_URL> HTML; the script embeds points[] with label (D01..D12), bucket, and a base64 PNG "image" rendering the exact revenue digits (the tooltip shows this image).
-2. Decode each PNG (base64) with node and read the digits visually (OCR/view), one per date code.
-3. Write report.json with the assignment ID from the page and integer values (USD, no scaling).
+1. Open <CHART_URL>; the HTML embeds a `points` array (label D01..D12, bucket, base64 PNG image).
+2. Each PNG is an image of the exact whole-dollar value in digits (shown in the tooltip on hover/click). Decode with decode.js (node decode.js writes img/Dxx.png) and read the digits.
+3. Cross-check each value against bucket*5000 (within ~±5k). Assignment ID is shown on the page.
