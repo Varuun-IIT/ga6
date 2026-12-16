@@ -1,4 +1,1 @@
-1. Open chart.html (page at <CHART_URL>). The module script embeds points = [{label, bucket, image}] where image is a base64 PNG of the exact revenue digits (shown in the tooltip on hover/click).
-2. Decode each data:image/png;base64 string to a PNG (node: regex over chart.html, Buffer.from(b64,'base64')).
-3. View each PNG (digits rendered in a pixel font) and transcribe the 5-digit whole-dollar value (the "bucket" field is only a coarse axis height, not the value).
-4. Write {"assignment": <ID from page>, "values": {"D01": ..., ... "D12": ...}} to report.json.
+Steps: parse chart.html (<CHART_URL> page); each point in the inline "points" array has a base64 PNG showing the exact value in digits; decode PNGs, read digits, cross-check with bucket*5000 approx.
