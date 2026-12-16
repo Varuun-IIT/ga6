@@ -1,5 +1,4 @@
-1. Open chart.html; the module script embeds points[] with label (D01..D12) and a base64 PNG per point that renders the exact value as digits (shown in the tooltip).
-2. Run `node extract.js` (decodes each PNG to img/Dxx.png from chart.html).
-3. Read the digits in each image (visual read) and cross-check with the 'bucket' field (y = bucket*13 px, 65px = 25k).
-Values: D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
-Assignment ID from the page: d56df6825d2fd15bfde42274. Source: <CHART_URL>
+1. Fetch <CHART_URL> (or use saved chart.html).
+2. In the inline module script, the points array holds {label, bucket, image}; image is a base64 PNG of the exact value in digits.
+3. Run node dec.js to decode each PNG to img/Dxx.png, then read the digits from each image.
+4. Write values as integers (USD) to report.json with the assignment ID from the page.
