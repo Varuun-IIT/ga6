@@ -1,3 +1,4 @@
-1. Fetch <CHART_URL>; the page embeds a JSON array `points` with label, bucket, image. 'bucket' is only a pixel height; exact values are rendered as base64 PNG digit images (shown in the tooltip).
-2. Base64-decode each points[i].image to a PNG and read the digits (whole-dollar USD values).
-3. Write report.json with the assignment ID shown on the page and values keyed D01..D12.
+1. Fetch <CHART_URL> (or use chart.html). The inline module script holds points[] = {label, bucket, image}; image is a base64 PNG of the exact value rendered as digits.
+2. Run `node decode.js` to write each PNG to img/Dxx.png.
+3. View each image and read the 5 digits (values are whole USD; cross-check against bucket*~5k and the 0-100k axis).
+4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274. Write report.json.
