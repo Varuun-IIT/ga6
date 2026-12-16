@@ -1,3 +1,4 @@
-1. Fetch <CHART_URL>; the page embeds a JSON "points" array in a module script (label + base64 PNG "image" per date).
-2. Decode each PNG (dec.py) and read the digits (whole USD) visually/OCR.
-3. Write values to report.json with the assignment ID shown on the page.
+1. Open chart.html (served from <CHART_URL>). The inline module script holds const {type,points}={...}; each point has label (D01..D12), bucket (coarse height) and image (base64 PNG of the exact revenue digits, shown in the tooltip).
+2. Decode each base64 PNG (node: Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the digits visually.
+3. Cross-check: bucket*5k approx value (e.g. D01 bucket 9 -> 47348).
+4. assignment ID = text "Assignment ID:" on the page. Write report.json with whole-dollar ints.
