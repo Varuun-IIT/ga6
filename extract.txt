@@ -1,1 +1,4 @@
-Steps: fetch <CHART_URL> (or read chart.html); the page embeds a points array with a base64 PNG per date (digits rendered as image). Extract each PNG (node regex on "label"/"image"), view/OCR the digits, and map label->integer USD. Cross-check with bucket*5k heights.
+Fetch <CHART_URL>. The inline module script holds points[] = {label, bucket, image(data:image/png base64)}.
+Each image is a 96x33 pixel-font rendering of the exact whole-dollar USD value. Decode each base64 PNG
+(node regex over chart.html) and read the digits; sanity-check against bucket*5k (bucket height 13px per 5k).
+Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
