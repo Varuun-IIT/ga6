@@ -1,3 +1,4 @@
-1. Fetch <CHART_URL> (or read chart.html). Inline module script holds points[] = {label, bucket, image}; image is a base64 PNG of the exact revenue digits (tooltip shows it on click/hover).
-2. Decode each PNG (node: Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the digits visually.
-3. Values (USD): D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
+1. Open <CHART_URL> (or chart.html). Values are not in the JS as numbers: each point has an "image" (data:image/png base64) showing the exact digits, displayed in the tooltip on hover/click.
+2. Parse the points array from the inline module script, base64-decode each PNG (node/python), view each image and read the digits.
+3. Cross-check each against the point's "bucket" (bucket*5k ~ value, axis 25k/65px).
+4. Write report.json with the assignment ID from the page and values per label D01..D12.
