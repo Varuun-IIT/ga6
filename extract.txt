@@ -1,2 +1,4 @@
-Chart <CHART_URL> is a canvas chart; exact values are PNG digit images embedded as base64 in the page script (points[].image, labels D01..D12).
-Steps: extract each data:image/png;base64 for D01..D12 from the HTML, decode to PNG, read the digits (96x33 images), cross-check with bucket*5000 (bucket = point height, 25k per 65px).
+1. Open <CHART_URL>; the page HTML embeds a JS object with type "line" and points: [{label:"D01", bucket, image:"data:image/png;base64,..."}, ...].
+2. The exact revenue is only shown as a digit image per point (tooltip shows "Dxx · USD" plus this PNG). Decode each base64 PNG
+   (node: regex over chart.html, Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the 5 digits.
+3. Assignment ID is shown in the page text: d56df6825d2fd15bfde42274. Write report.json with D01..D12 as integers (USD).

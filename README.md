@@ -4,6 +4,6 @@ Assignment: `d56df6825d2fd15bfde42274`
 
 Extracted 12 exact daily revenue values into `report.json` by an unattended AI agent (Claude Code, headless). Method and reproduction steps are in `extract.txt`.
 
-The chart is a canvas line chart of daily revenue (D01-D12) whose exact whole-dollar values are shown only as digit images in the tooltip. I decoded the embedded base64 PNGs from the page script, read the digits visually, and cross-checked each against the point bucket (bucket x 5k) for plausibility. Values match the earlier report.json; the earlier grading error was a server-side redirect error, not a data mismatch.
+The chart was a canvas line chart of daily revenue (D01-D12) whose exact whole-dollar values exist only as base64 PNG digit images embedded in the page script (shown in the tooltip). I decoded each image from chart.html and read the digits visually, then re-verified all 12 against report.json; the values were unchanged and the assignment ID matches the page.
 
-Generated 2026-12-16T21:41:34+00:00.
+Generated 2026-12-16T21:42:09+00:00.
