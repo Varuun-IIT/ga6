@@ -1,6 +1,6 @@
-1. Fetch <CHART_URL> (or use saved chart.html). The page embeds `points` = [{label, bucket, image}] in a module script.
-2. Each point's `image` is a base64 PNG (data URI) showing the exact revenue in digits (the tooltip displays it). `bucket` is only a coarse bar height.
-3. Decode each PNG (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") and read the digits visually (or OCR).
-4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
-5. Sanity check: bucket*13px vs gridlines (65px = 25k) roughly matches each value.
-6. Write report.json {"assignment":..., "values":{"D01":47348,...}}.
+1. Fetch <CHART_URL> (or use harvest/net/001_questionData, the served HTML).
+2. The inline module script defines `const {type,points}={...}`; each point has label (D01..D12), a coarse bucket, and an `image` data:image/png;base64 URL showing the exact value in digits.
+3. Decode each image to a PNG (see decode.js: regex over the line, Buffer.from(b64,'base64')).
+4. Read the digits of each PNG visually (96x33 px, 5 digits each) and record them as whole USD.
+5. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
+6. Write report.json {"assignment":..., "values":{"D01":...}}.
