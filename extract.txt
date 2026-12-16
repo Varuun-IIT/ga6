@@ -1,4 +1,3 @@
-1. Open chart.html (<CHART_URL>); the inline module script has a "points" array: {label, bucket, image}.
-2. Each image is a base64 PNG (96x33) showing the exact whole-dollar revenue in digits (tooltip content).
-3. Decode each PNG (base64 -> file) and read the digits. Cross-check: round(value/5000) == bucket for every point.
-4. Write report.json with the assignment ID from the page and values D01..D12.
+1. Fetch <CHART_URL>; the page embeds a JSON array `points` with label, bucket, image. 'bucket' is only a pixel height; exact values are rendered as base64 PNG digit images (shown in the tooltip).
+2. Base64-decode each points[i].image to a PNG and read the digits (whole-dollar USD values).
+3. Write report.json with the assignment ID shown on the page and values keyed D01..D12.
