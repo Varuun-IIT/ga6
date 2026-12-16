@@ -26,7 +26,8 @@ def gh(path, data=None, method=None):
         return e.code, json.loads(body) if body else {}
 
 
-tok = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"],
+import os
+tok = os.environ.get("CLAUDE_TOKEN") or subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"],
                      capture_output=True, text=True, encoding="utf-8").stdout.strip()
 if not tok.startswith("sk-ant-oat"):
     sys.exit("Clipboard does not hold an sk-ant-oat... token. Run `claude setup-token`, copy the token, retry.")

@@ -1,10 +1,12 @@
 # GA6 "The chart without a CSV" watcher, running on GitHub Actions.
-# One job at a time (concurrency); each polls for ~5h20m, then the queued next run takes over.
+# One job at a time (concurrency); each polls for ~5h20m, then starts the next run itself.
+# GitHub's cron is best-effort (it fired ~once a day here), so the schedule is only a backup
+# that restarts the chain if a run dies (e.g. a GitHub internal error).
 name: night-chart-watcher
 
 on:
   schedule:
-    - cron: "7 * * * *"   # hourly; extra triggers just queue behind the running job
+    - cron: "7,37 * * * *"   # backup restarter; queues behind a running job
   workflow_dispatch:
 
 concurrency:
@@ -13,6 +15,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # lets the job start the next run
 
 jobs:
   watch:
@@ -45,6 +48,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Watch for the chart
         run: python agent/watcher.py
+      - name: Start the next run (keeps the watch continuous)
+        if: always() && !contains(github.event.head_commit.message, '[stop]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -qE "best score (is|already) full|past assignment due date" "$RUNNER_TEMP/work/watcher.log"; then
+            echo "Finished for good; not chaining."; exit 0; fi
+          gh workflow run night-chart.yml --ref "${{ github.ref_name }}" -R "${{ github.repository }}"
       - name: Upload log
         if: always()
         uses: actions/upload-artifact@v4
