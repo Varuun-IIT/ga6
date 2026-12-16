@@ -1,1 +1,3 @@
-Steps: 1) Load <CHART_URL> (or saved chart.html). 2) The module script embeds points[] with label, bucket and a base64 PNG showing the exact value in digits. 3) Decode each PNG (node decode.js writes img/Dxx.png) and read the digits. 4) Cross-check with bucket*5000 approx. 5) Write report.json with the assignment ID from the page.
+1. Fetch <CHART_URL>; the page embeds a JSON "points" array in a module script (label, bucket, base64 PNG "image").
+2. Exact values exist only as digit images (shown in the tooltip). Decode each data:image/png base64 to a PNG (node regex over chart.html).
+3. Read the digits of each PNG (D01..D12) visually/OCR; write them as integers in report.json with the assignment ID from the page.
