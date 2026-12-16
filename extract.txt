@@ -1,4 +1,1 @@
-1. Open chart.html (from <CHART_URL>); the inline module script holds points[{label,bucket,image}] with each exact value as a base64 PNG of digits.
-2. Decode each data:image/png base64 (node: Buffer.from(b64,"base64")) to img/Dxx.png.
-3. Read the digits in each image (D01..D12); cross-check against bucket*5k (y-axis 25k per gridline).
-4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274. Write report.json.
+Steps: fetch <CHART_URL> (or read chart.html); the page embeds a points array with a base64 PNG per date (digits rendered as image). Extract each PNG (node regex on "label"/"image"), view/OCR the digits, and map label->integer USD. Cross-check with bucket*5k heights.
