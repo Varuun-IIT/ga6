@@ -1,3 +1,4 @@
-1. Open <CHART_URL> / chart.html. Each point's embedded JSON has label (D01..D12), bucket (coarse height) and image (base64 PNG showing exact dollars in digits).
-2. Decode each data:image/png base64 (node/regex on chart.html), view each PNG, and read the digits.
-3. Write {"assignment": <Assignment ID on page>, "values": {label: int}} to report.json.
+1. Fetch <CHART_URL>; the HTML embeds points[] with label (D01..D12), bucket, and a base64 PNG "image" showing the exact value in digits.
+2. Decode each PNG (node: regex /"label":"(D\d+)".*?base64,([^"]+)"/g -> write files), then read the digits of each image (visually/OCR).
+3. Cross-check each value against bucket*5000 (+-~3k). Assignment ID is printed on the page.
+Values: D01 47348 D02 19314 D03 23556 D04 61556 D05 83052 D06 63198 D07 80711 D08 57412 D09 59094 D10 33030 D11 30143 D12 87529
