@@ -1,3 +1,2 @@
-1. Open <CHART_URL> and read the page source. Points are embedded in a module script as {label, bucket, image}; the exact value is only in the base64 PNG "image" (digits), not in the bucket.
-2. Run `node dec.js` (regex-extracts each data:image/png;base64 and writes img/Dxx.png).
-3. View each PNG and read the 5 digits. Assignment ID is shown on the page.
+Chart <CHART_URL> is a canvas chart; exact values are PNG digit images embedded as base64 in the page script (points[].image, labels D01..D12).
+Steps: extract each data:image/png;base64 for D01..D12 from the HTML, decode to PNG, read the digits (96x33 images), cross-check with bucket*5000 (bucket = point height, 25k per 65px).
