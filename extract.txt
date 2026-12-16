@@ -1,4 +1,3 @@
-Fetch <CHART_URL>. The inline module script holds points[] = {label, bucket, image(data:image/png base64)}.
-Each image is a 96x33 pixel-font rendering of the exact whole-dollar USD value. Decode each base64 PNG
-(node regex over chart.html) and read the digits; sanity-check against bucket*5k (bucket height 13px per 5k).
-Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
+1. Open <CHART_URL>; chart.html embeds a points array: {label, bucket, image (data:image/png base64)}.
+2. Exact values are rendered as digit images (96x33 PNG). Decode each base64 PNG (dec.py) and read the digits.
+3. Write {"assignment": <ID shown on page>, "values": {Dxx: int}} to report.json.
