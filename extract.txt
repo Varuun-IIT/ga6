@@ -1,3 +1,4 @@
-1. Fetch <CHART_URL>; the page embeds points[{label,bucket,image}] where image is a base64 PNG with the exact dollar value drawn as digits.
-2. Decode each PNG (node: Buffer.from(b64,'base64')) and read the digits visually (or OCR).
-3. Cross-check with bucket*13px height on the 25k-per-65px axis: all consistent.
+1. Open chart.html (from <CHART_URL>); the inline module script holds points[{label,bucket,image}] with each exact value as a base64 PNG of digits.
+2. Decode each data:image/png base64 (node: Buffer.from(b64,"base64")) to img/Dxx.png.
+3. Read the digits in each image (D01..D12); cross-check against bucket*5k (y-axis 25k per gridline).
+4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274. Write report.json.
