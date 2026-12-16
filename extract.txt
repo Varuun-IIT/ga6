@@ -1,3 +1,4 @@
-1. Open chart.html (<CHART_URL>). The page script embeds points[] with label (D01..D12), bucket (pixel height only) and image (base64 PNG showing exact revenue digits).
-2. Decode each base64 PNG (node: Buffer.from(b64,'base64')) and read the digits visually.
-3. values: D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529. Assignment ID is on the page.
+1. Open chart.html (<CHART_URL> serves the same). Values are embedded in the module script as points[] with label, bucket and a base64 PNG image of the digits.
+2. Decode each data:image/png base64 string (node regex /"label":"(D\d+)".*?base64,(...)"/) to imgs/Dxx.png.
+3. Read the digits in each image (OCR/visual) -> whole-dollar USD values.
+4. Write report.json with the assignment ID from the page and the values.
