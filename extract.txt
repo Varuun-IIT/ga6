@@ -1,5 +1,3 @@
-1. Fetch <CHART_URL> (or use the saved chart.html). The inline module script holds `points`: [{label, bucket, image}], where image is a base64 PNG of the exact value in digits (bucket is only a coarse pixel height).
-2. Run `node extract.js` to decode each data:image/png into img/Dxx.png.
-3. Open each PNG (zoom if needed) and read the digits. Values are whole USD.
-4. Sanity check: bucket*13 px height of a 260px = 100k axis agrees with each value.
-5. Write report.json {"assignment": <Assignment ID on page>, "values": {...}}.
+1. Open <CHART_URL> / chart.html. Each point's embedded JSON has label (D01..D12), bucket (coarse height) and image (base64 PNG showing exact dollars in digits).
+2. Decode each data:image/png base64 (node/regex on chart.html), view each PNG, and read the digits.
+3. Write {"assignment": <Assignment ID on page>, "values": {label: int}} to report.json.
