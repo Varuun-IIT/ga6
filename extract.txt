@@ -1,4 +1,4 @@
-1. Fetch <CHART_URL> (or use chart.html). The page embeds points=[{label,bucket,image:data:image/png;base64,...}] in a module script.
-2. Exact values are rendered only as digit images (shown on hover/click). Decode each base64 PNG (node: Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the digits.
-3. Cross-check with bucket (each bucket = 5k USD; y-axis 25k per gridline): all 12 values agree within ~5k.
-4. Assignment ID is shown on page: d56df6825d2fd15bfde42274.
+1. Open chart.html (served from <CHART_URL>). The script contains a `points` array: {label, bucket, image:data:image/png;base64}. Exact values are only in the PNG digit images (shown in the tooltip); the canvas heights use coarse "bucket" values.
+2. Decode each base64 PNG (node: regex over chart.html, Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the digits.
+3. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
+Values read: D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
