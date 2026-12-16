@@ -1,4 +1,4 @@
-1. Open <CHART_URL>; the page's module script embeds a `points` array: each point has label (D01..D12), a coarse bucket, and a base64 PNG image showing the exact revenue digits.
-2. Decode each PNG (node: Buffer.from(b64,'base64')) and read the digits (the tooltip shows the same image on hover/click).
-3. Cross-check: value/5000 rounds to the point's bucket for all 12 dates.
-4. Assignment ID shown on the page: d56df6825d2fd15bfde42274. Values are whole USD.
+1. Fetch <CHART_URL> (or use chart.html). The page embeds points=[{label,bucket,image:data:image/png;base64,...}] in a module script.
+2. Exact values are rendered only as digit images (shown on hover/click). Decode each base64 PNG (node: Buffer.from(b64,'base64') -> imgs/Dxx.png) and read the digits.
+3. Cross-check with bucket (each bucket = 5k USD; y-axis 25k per gridline): all 12 values agree within ~5k.
+4. Assignment ID is shown on page: d56df6825d2fd15bfde42274.
