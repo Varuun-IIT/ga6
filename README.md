@@ -4,6 +4,6 @@ Assignment: `d56df6825d2fd15bfde42274`
 
 Extracted 12 exact daily revenue values into `report.json` by an unattended AI agent (Claude Code, headless). Method and reproduction steps are in `extract.txt`.
 
-Canvas line chart of daily revenue (D01-D12) whose exact values are embedded as PNG digit images in the page's inline `points` data. I decoded each image, read the digits, and cross-checked against the coarse bucket heights (bucket*5k). The values match the previous report.json, so the earlier grading error (a server-side fetch redirect message) was likely unrelated to the values.
+The chart is a canvas line chart of daily revenue (D01-D12). Exact values are not in the data as numbers: each point carries a base64 PNG of the digits shown in the tooltip. I decoded the 12 PNGs from the page source and read the digits visually; they match the previous report.json values, so the earlier grading error (a server-side redirect-flag message) did not look like a value problem.
 
-Generated 2026-12-16T21:40:08+00:00.
+Generated 2026-12-16T21:40:40+00:00.
