@@ -1,3 +1,5 @@
-Chart at <CHART_URL> is a canvas line chart. Exact values are PNG digit images embedded as base64 data URIs in the page's inline JS (points[].image, one per label D01..D12).
-Steps: extract each data:image/png;base64 payload per label from chart.html (node regex), decode to PNG, read the digits visually, write report.json with the assignment ID shown on the page (d56df6825d2fd15bfde42274).
-Cross-check: point height (bucket*13px on a 25k per 65px axis) agrees with each value.
+1. Open <CHART_URL> (or chart.html). The page embeds a JS array `points` with label (D01..D12), a coarse "bucket" and a base64 PNG "image" per point.
+2. The exact whole-dollar value is rendered as digits inside each PNG (shown in the tooltip on hover/click).
+3. Base64-decode each image and read the digits (visually/OCR). Cross-check against bucket*13px on the 0-100k axis (25k per 65px).
+4. Values: D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
+5. Write report.json with assignment d56df6825d2fd15bfde42274 and these values.
