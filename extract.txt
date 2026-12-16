@@ -1,5 +1,4 @@
-1. Fetch <CHART_URL> (or use saved chart.html). The inline module script holds a `points` array: label (D01..D12), bucket, and image (base64 PNG showing the exact revenue digits).
-2. Decode each base64 PNG (python: base64.b64decode -> img/Dxx.png) and read the digits (60x33 px bitmap font) visually / via OCR.
-3. Cross-check: value is roughly bucket*5000 (e.g. D01 bucket 9 -> 47348).
-4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
-5. Write report.json with whole-dollar integers.
+1. Fetch <CHART_URL>; the page's module script holds points=[{label,bucket,image}] where image is a base64 PNG with the exact value rendered as digits.
+2. Decode each data:image/png;base64 string for D01..D12 and read the 5 digits.
+3. Cross-check with bucket (bucket*5k approx): all consistent.
+4. Write {"assignment": "d56df6825d2fd15bfde42274", "values": {...}} to report.json.
