@@ -1,5 +1,4 @@
-Steps (chart URL: <CHART_URL>):
-1. Load <CHART_URL>; the page's module script embeds points=[{label:"D01",bucket,image:"data:image/png;base64,..."}...].
-2. Exact values are only rendered as digit images (tooltip <img>); "bucket" is a coarse height, not the value.
-3. Decode each base64 PNG (node: regex over "label"/"image", Buffer.from(b64,'base64')) and read the digits.
-4. Assignment ID is printed on the page. Write report.json {"assignment":..., "values":{D01..D12}}.
+1. Fetch <CHART_URL>; the page embeds a JS object {type, points:[{label, bucket, image}]}.
+2. Each point's exact value is a base64 PNG (data URI) showing the digits; "bucket" is only a coarse y-position.
+3. Decode each PNG (node: Buffer.from(b64,'base64') -> img/Dxx.png) and read the digits visually.
+4. Values (USD): D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
