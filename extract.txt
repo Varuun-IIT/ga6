@@ -1,5 +1,4 @@
-1. Open <CHART_URL> (or the saved response body of /questionData). The page embeds `points` = [{label, bucket, image}] in an inline module script.
-2. Each `image` is a base64 PNG showing the exact revenue digits (the tooltip renders it on hover/click); `bucket` is only a coarse y-position.
-3. Decode each PNG (node dec.js writes imgs/Dxx.png) and read the digits visually.
-4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
-Values: D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
+1. Fetch <CHART_URL> and save the HTML (chart.html).
+2. The inline module script embeds points=[{label,bucket,image:"data:image/png;base64,..."}]. The exact dollar values are drawn as digits in each PNG (shown on hover/click).
+3. Decode each base64 PNG (node: Buffer.from(b64,'base64') -> img/Dxx.png) and read the digits visually (5 digits each).
+4. Write {"assignment": <ID from page>, "values": {Dxx: int}} to report.json.
