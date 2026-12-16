@@ -1,3 +1,2 @@
-1. Open <CHART_URL> (or chart.html). The page script embeds a points array: label (D01..D12), bucket, and a base64 PNG of the exact revenue digits.
-2. Decode each PNG (regex over chart.html, base64 decode) and read the digits visually.
-3. Sanity check: bucket*5000 ~ value (5k per bucket). Write whole-dollar integers to report.json.
+Steps: fetch <CHART_URL> (or chart.html). Line 15 script embeds points[{label,bucket,image:data:image/png base64}]. Values are only shown as digit images. Decode each PNG (node regex on base64, see below) and read the digits visually; write to report.json with assignment ID from the page.
+node -e "decode data:image/png base64 per label into img/Dnn.png"
