@@ -1,3 +1,4 @@
-1. Open <CHART_URL> HTML (chart.html). The inline module script holds points[] with label (D01..D12), bucket (pixel height only) and image (base64 PNG with the exact value rendered as digits).
-2. Decode each base64 PNG (node: Buffer.from(b64,'base64')) to imgs/Dxx.png and read the digits visually (or OCR).
-3. Write the values as whole-dollar integers into report.json with the assignment ID shown on the page.
+1. Open chart.html (served from <CHART_URL>). The module script embeds points[] with label (D01..D12), bucket (pixel height only) and image (base64 PNG of the exact value in digits).
+2. Decode each data:image/png;base64 string to a PNG (python: re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode).
+3. Read the digits of each PNG (view the image / OCR). Values are whole USD.
+4. Write {"assignment": "d56df6825d2fd15bfde42274", "values": {...}} to report.json.
