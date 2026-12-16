@@ -1,5 +1,3 @@
-1. Load chart.html (from <CHART_URL>). The inline module script holds `points`: 12 entries {label, bucket, image}.
-2. The exact revenue is NOT in the data as text: each point's `image` is a base64 PNG showing the digits (shown in the tooltip on hover/click/date button).
-3. Base64-decode each image (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") and read the digits (upscale if needed).
-4. Cross-check each value against bucket (y = bucket*~5k): all agree.
-5. Write report.json with assignment ID from the page (Assignment ID line) and values D01..D12.
+1. Open <CHART_URL> HTML; the script embeds points[] with label (D01..D12), bucket, and a base64 PNG "image" rendering the exact revenue digits (the tooltip shows this image).
+2. Decode each PNG (base64) with node and read the digits visually (OCR/view), one per date code.
+3. Write report.json with the assignment ID from the page and integer values (USD, no scaling).
