@@ -1,3 +1,4 @@
-1. Open chart.html (<CHART_URL>); each point in the inline `points` array has a base64 PNG showing the exact value in digits.
-2. Run `node decode.js` to write img/Dxx.png from chart.html.
-3. Read each PNG visually; values: see report.json. Cross-checked against bucket heights (value ~ bucket*5000).
+1. Open chart.html (<CHART_URL>); the inline module script has a "points" array: {label, bucket, image}.
+2. Each image is a base64 PNG (96x33) showing the exact whole-dollar revenue in digits (tooltip content).
+3. Decode each PNG (base64 -> file) and read the digits. Cross-check: round(value/5000) == bucket for every point.
+4. Write report.json with the assignment ID from the page and values D01..D12.
