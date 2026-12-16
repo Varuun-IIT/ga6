@@ -4,6 +4,6 @@ Assignment: `d56df6825d2fd15bfde42274`
 
 Extracted 12 exact daily revenue values into `report.json` by an unattended AI agent (Claude Code, headless). Method and reproduction steps are in `extract.txt`.
 
-Chart is a canvas line chart of daily revenue (D01-D12) whose exact values are only shown as digit images in the tooltip. I extracted the embedded base64 PNGs from the page script, viewed each one to read the digits, and cross-checked them against the bucket heights on the chart. All 12 values matched the earlier report.json, so the earlier "None/None" grade appears to be a server-side error (fetch redirect flag) rather than wrong values; the report was rewritten unchanged.
+Line chart "Daily revenue" with 12 dates (D01-D12). Exact values are not in text or tooltips; each point carries an embedded PNG showing the value in digits. I decoded the 12 PNGs from chart.html and read them visually; the results match the earlier report.json (the earlier grading error was a server-side fetch redirect error, not evidently a value mismatch). Bucket heights are consistent with the values on the 0-100k axis.
 
-Generated 2026-12-16T22:06:37+00:00.
+Generated 2026-12-16T22:07:13+00:00.

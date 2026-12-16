@@ -1,4 +1,4 @@
-1. Fetch <CHART_URL>; the HTML embeds points[] with label (D01..D12), bucket, and a base64 PNG "image" showing the exact value in digits.
-2. Decode each PNG (node: regex /"label":"(D\d+)".*?base64,([^"]+)"/g -> write files), then read the digits of each image (visually/OCR).
-3. Cross-check each value against bucket*5000 (+-~3k). Assignment ID is printed on the page.
-Values: D01 47348 D02 19314 D03 23556 D04 61556 D05 83052 D06 63198 D07 80711 D08 57412 D09 59094 D10 33030 D11 30143 D12 87529
+1. Fetch <CHART_URL>; the HTML embeds a `points` array: {label, bucket, image: data:image/png;base64,...}.
+2. Each point's exact whole-dollar USD value is only rendered as a digit image (shown in the tooltip on hover/click).
+3. Decode each base64 PNG (node: Buffer.from(b64,'base64')) and read the digits visually.
+4. Write the assignment ID (shown on the page) and D01..D12 values to report.json.
