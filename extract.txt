@@ -1,3 +1,5 @@
-1. Fetch <CHART_URL> (or use chart.html). The inline module script has a `points` array: label D01..D12, bucket (pixel height only), and image = base64 PNG showing the exact revenue in digits (USD).
-2. Decode each base64 PNG to a file (node: Buffer.from(b64,'base64')) and read the 5 digits visually/OCR.
-3. Write values as whole-dollar integers keyed by label; assignment ID is shown on the page.
+1. Load chart.html (from <CHART_URL>). The inline module script holds `points`: 12 entries {label, bucket, image}.
+2. The exact revenue is NOT in the data as text: each point's `image` is a base64 PNG showing the digits (shown in the tooltip on hover/click/date button).
+3. Base64-decode each image (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") and read the digits (upscale if needed).
+4. Cross-check each value against bucket (y = bucket*~5k): all agree.
+5. Write report.json with assignment ID from the page (Assignment ID line) and values D01..D12.
