@@ -1,3 +1,3 @@
-1. Open chart.html (from <CHART_URL>). The <script type="module"> embeds points[{label,bucket,image}] where image is a base64 PNG showing the exact revenue digits.
-2. Decode each data:image/png;base64 payload to a PNG (regex over chart.html) and read the digits visually or with OCR.
-3. Write the assignment ID shown on the page and the values for D01-D12 to report.json.
+1. Fetch <CHART_URL> (or use the saved chart.html). The data is embedded in the module script: points[] with label (D01..D12), bucket, and a base64 PNG image showing the exact value in digits.
+2. Decode each data:image/png;base64 image to a PNG (node regex over chart.html) and read the digits visually.
+3. Write {"assignment": <Assignment ID shown on page>, "values": {label: int}} to report.json.
