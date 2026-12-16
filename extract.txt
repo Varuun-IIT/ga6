@@ -1,4 +1,3 @@
-1. Open <CHART_URL> (or chart.html). Values are not numbers in the JS: each point has a base64 PNG ("image") showing the exact value in digits.
-2. Decode each data:image/png;base64 string from the inline `points` array (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") into PNG files.
-3. Read the digits from each PNG (D01..D12). Cross-check with point "bucket" (~5k per unit; y-axis 25k per gridline).
-4. The assignment ID is the code shown on the page. Write report.json {"assignment":..., "values":{...}}.
+1. Fetch <CHART_URL>; the page embeds a JSON "points" array in a module script (label + base64 PNG "image" per date).
+2. Decode each PNG (dec.py) and read the digits (whole USD) visually/OCR.
+3. Write values to report.json with the assignment ID shown on the page.
