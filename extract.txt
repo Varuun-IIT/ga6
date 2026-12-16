@@ -1,3 +1,5 @@
-1. Open <CHART_URL>; chart.html embeds a `points` array with label (D01..D12), bucket and a base64 PNG showing the exact value in digits.
-2. Decode each PNG (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") and read the digits visually/OCR.
-3. Assignment ID is shown on the page: d56df6825d2fd15bfde42274. Values are whole USD.
+Chart <CHART_URL> is a canvas chart; exact values are PNG images (base64 data URIs) in the "points" array embedded in the page script.
+1. Fetch the page, regex out label + image for each point (D01..D12).
+2. Decode each base64 PNG (96x33) and read the digits (view the image / OCR).
+3. Cross-check against the "bucket" field (value/5000 ~ bucket) and write report.json.
+Script (node): match /"label":"(D\d+)","bucket":\d+,"image":"data:image\/png;base64,([^"]+)"/g and write Buffer.from(b64,'base64') to files.
