@@ -1,3 +1,4 @@
-1. Open chart.html (<CHART_URL>); the inline module script holds points[] with a label and a base64 PNG "image" per date (values are rendered as digits, not text).
-2. Decode each PNG (node: Buffer.from(b64,"base64")) and read the digits visually (96x33 pixel-font images).
-3. Write report.json {"assignment": "<ID shown on page>", "values": {"D01":...}}.
+1. Fetch <CHART_URL> (or use chart.html). The inline module script has points=[{label,bucket,image:"data:image/png;base64,..."}].
+2. Base64-decode each point's image; each PNG is the exact whole-dollar value rendered as digits (no text/tooltip numbers exist).
+3. Read the digits of each PNG (D01..D12) visually/OCR. Cross-check: value ~ bucket*5000 (13px per bucket, 65px per 25k).
+Assignment ID shown on the page: d56df6825d2fd15bfde42274.
