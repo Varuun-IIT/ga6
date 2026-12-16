@@ -1,3 +1,6 @@
-1. Open <CHART_URL>; chart.html embeds a points array (label, bucket, base64 PNG of the exact revenue digits).
-2. Decode each PNG (node: regex label+base64 -> Buffer -> imgs/Dxx.png) and read the digits visually (these are what the tooltip shows).
-3. Values are whole USD; write report.json with the assignment ID from the page.
+1. Fetch <CHART_URL> (or use saved chart.html). The page embeds `points` = [{label, bucket, image}] in a module script.
+2. Each point's `image` is a base64 PNG (data URI) showing the exact revenue in digits (the tooltip displays it). `bucket` is only a coarse bar height.
+3. Decode each PNG (regex on "label":"Dxx",...,"image":"data:image/png;base64,...") and read the digits visually (or OCR).
+4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
+5. Sanity check: bucket*13px vs gridlines (65px = 25k) roughly matches each value.
+6. Write report.json {"assignment":..., "values":{"D01":47348,...}}.
