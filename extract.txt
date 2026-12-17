@@ -1,3 +1,4 @@
-1. Fetch <CHART_URL> (or use the saved chart.html). The inline module script holds a points array. Each point has a label (D01..D12), a coarse bucket height, and a base64 PNG with the exact value drawn as digits (the same image appears as the tooltip on hover/click).
-2. Decode each PNG (node: Buffer.from(b64,'base64') written to img/Dxx.png) and read the digits visually or by OCR.
-3. Cross-check each value against bucket*5000 (bucket*13px, where 65px = 25k). All values are within about 5k of that.
+1. Open chart.html (or <CHART_URL>); the inline module script holds points[] with a label and a base64 PNG per date (the "exact value" tooltip image).
+2. Run `node dec.js` to write each PNG to img/Dxx.png.
+3. View each image and read the digits (12 dates, D01-D12). The assignment ID is shown on the page.
+4. Write them to report.json as whole-dollar integers.
