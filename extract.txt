@@ -1,3 +1,3 @@
-1. Open <CHART_URL>; chart.html embeds a points array, each with label (D01..D12) and a base64 PNG "image" showing the exact revenue digits (tooltip).
-2. Decode each PNG (regex over chart.html, base64-decode) and read the digits visually.
-3. Write values into report.json with the assignment ID shown on the page.
+1. Fetch <CHART_URL>; the page embeds a "points" array, each with label (D01..D12) and a base64 PNG data URI showing the exact revenue digits.
+2. Decode each PNG (regex "label":"(D\d+)".*?base64,(...)) and read the digits (visually/OCR).
+3. Write report.json with assignment d56df6825d2fd15bfde42274 and the integer values.
