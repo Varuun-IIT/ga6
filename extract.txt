@@ -1,1 +1,4 @@
-Parse chart.html at <CHART_URL>; each point has an embedded base64 PNG showing exact digits. Decode with node (regex label/base64), view each PNG, transcribe digits.
+1. Open <CHART_URL> page HTML. The script embeds `points` = 12 entries (D01..D12), each with a base64 PNG "image" showing the exact value as digits (no numeric field).
+2. Decode each base64 PNG (node: Buffer.from(b64,'base64')) and read the digits visually (96x33 images).
+3. Sanity check: each value ~= bucket*5000 (bucket*13px on a 25k/65px axis).
+4. Write values (USD, whole dollars) into report.json.
