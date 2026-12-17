@@ -1,4 +1,4 @@
-1. Fetch <CHART_URL> (or read chart.html). The inline module script holds const {type,points}={...} where each point has label (D01..D12), bucket and a base64 PNG "image" that shows the exact revenue in digits.
-2. Decode each data:image/png;base64 string to a PNG (node: Buffer.from(b64,'base64')).
-3. Read the digits in each image (visually/OCR). Values are whole USD.
-4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
+1. Fetch <CHART_URL> (or use the saved chart.html). The page embeds `points` = [{label, bucket, image}] in a module script.
+2. Each point's `image` is a base64 PNG data URI showing the exact revenue digits (USD, whole dollars). The canvas only encodes coarse "bucket" heights.
+3. Decode each PNG (node ext.js writes imgs/Dnn.png) and read the digits visually.
+4. Cross-check: bucket*5k approximates each value; assignment ID is in the page text.
