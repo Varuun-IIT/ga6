@@ -1,3 +1,1 @@
-1. Open <CHART_URL> HTML (chart.html). Points are embedded in a module script as JSON with label, bucket and a base64 PNG image.
-2. Decode each base64 PNG; each shows the exact revenue digits.
-3. Read digits per date code D01..D12; assignment ID is printed on the page.
+Chart.html embeds each point as a base64 PNG image of the digits (canvas chart, tooltip shows image). Steps: regex the "label"/"image" fields from the inline script in the page, decode each PNG with node, and read the digits visually (12 points D01-D12). Chart URL: <CHART_URL>.
