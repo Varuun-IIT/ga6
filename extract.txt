@@ -1,4 +1,4 @@
-1. Fetch <CHART_URL> (or read saved chart.html).
-2. In the module script, `points` is an array of {label, bucket, image}; image is a base64 PNG showing the exact value in digits.
-3. Decode each PNG (node: Buffer.from(b64,"base64") -> file) and read the digits visually.
-4. Write the 12 values (D01..D12) plus the on-page Assignment ID to report.json.
+1. Open <CHART_URL> (or the saved chart.html).
+2. The inline module script defines points=[{label,bucket,image}]; image is a base64 PNG showing the exact value in digits.
+3. Decode each PNG (node: Buffer.from(b64,'base64')) and read the digits.
+4. Write the values per label into report.json with the assignment ID shown on the page.
