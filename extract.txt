@@ -1,1 +1,3 @@
-Chart.html embeds each point as a base64 PNG image of the digits (canvas chart, tooltip shows image). Steps: regex the "label"/"image" fields from the inline script in the page, decode each PNG with node, and read the digits visually (12 points D01-D12). Chart URL: <CHART_URL>.
+1. Open chart.html (saved from <CHART_URL>). The module script embeds points = [{label, bucket, image(data:image/png;base64)}]; the exact dollar value exists only as a digit image.
+2. Decode each base64 PNG (node/python) and read the digits (view or OCR).
+3. Assignment ID is shown in the page text. Write report.json {"assignment":..., "values":{"D01":...}}.
