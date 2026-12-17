@@ -1,1 +1,1 @@
-Fetch <CHART_URL>; chart.html embeds points[{label,bucket,image(base64 PNG of digits)}]. Decode each PNG with node (regex on chart.html) into img/, read the digits visually. Values are whole USD.
+Steps: 1) Open <CHART_URL> page source (chart.html). 2) The inline module script holds points[] with label, bucket and a base64 PNG showing exact digits. 3) Decode each PNG (node dump.js writes imgs/Dxx.png) and read the digits. 4) Cross-check against bucket*5000 (consistent for all 12). 5) Write report.json.
