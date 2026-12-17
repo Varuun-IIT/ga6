@@ -1,3 +1,1 @@
-1. Open chart.html (<CHART_URL> serves the same page). Points are embedded in a script as JSON: {label, bucket, image}; image is a base64 PNG of the exact value in digits.
-2. Decode each PNG (node: Buffer.from(b64,"base64") written to img/Dxx.png) and read the digits visually.
-3. Write values for D01..D12 into report.json with the assignment ID shown on the page.
+Steps: 1) Open <CHART_URL> or chart.html. 2) The inline module script holds a points array: {label,bucket,image}; image is a base64 PNG with the exact revenue digits (bucket only drives bar height). 3) Run node extract.js to decode each PNG to imgs/Dxx.png. 4) Read the digits visually. 5) Write report.json.
