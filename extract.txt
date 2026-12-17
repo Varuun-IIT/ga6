@@ -1,4 +1,2 @@
-1. Open chart.html (from <CHART_URL>); the inline script holds a `points` array of {label, bucket, image}.
-2. `image` is a base64 PNG showing the exact dollar value as digits (tooltip renders it); `bucket` only drives pixel height.
-3. Decode each PNG (node: regex label+base64, write to files) and read the digits visually.
-4. Write assignment ID (shown on page) and the 12 values to report.json.
+Steps: open <CHART_URL> page source (chart.html). The script embeds points[] with label, bucket and a base64 PNG showing the exact value in digits.
+Run: node dec.js (decodes each PNG to imgs/Dxx.png), then read the digits visually from each image. Cross-check with bucket*5k heights.
