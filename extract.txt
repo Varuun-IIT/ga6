@@ -1,3 +1,1 @@
-1. Open chart.html (saved from <CHART_URL>). The module script embeds points[] with label, bucket (pixel height only) and image (base64 PNG showing exact digits).
-2. Decode each data:image/png;base64 payload to a PNG (node: Buffer.from(b64,"base64")).
-3. Read the digits in each PNG (96x33 px) visually; these are the exact whole-dollar USD values.
+Fetch <CHART_URL>; chart.html embeds points[{label,bucket,image(base64 PNG of digits)}]. Decode each PNG with node (regex on chart.html) into img/, read the digits visually. Values are whole USD.
