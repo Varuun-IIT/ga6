@@ -6,4 +6,4 @@ Extracted 12 exact daily revenue values into `report.json` by an unattended AI a
 
 A 12-point daily revenue line chart (canvas). Exact values are rendered as PNG digit images embedded in the page's points array, shown on hover. I decoded each embedded image and read the digits, cross-checking against the coarse bucket heights. All 12 values matched the earlier report.json, so the previous grading error looks like a server-side redirect-flag issue rather than wrong values.
 
-Generated 2026-12-17T00:17:23+00:00.
+Generated 2026-12-17T00:17:53+00:00.
