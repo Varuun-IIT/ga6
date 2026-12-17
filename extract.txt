@@ -1,3 +1,1 @@
-1. Open chart.html (<CHART_URL> serves the same). The inline module script holds points[] with label and a base64 PNG "image" showing the exact revenue digits.
-2. Decode each base64 PNG (node: regex /"label":"(D\d+)".*?base64,([A-Za-z0-9+/=]+)/g, then Buffer.from(b64,'base64') written to img/Dxx.png).
-3. Read the digits in each image (the same image appears in the tooltip on hover). Values are whole USD.
+Parse chart.html at <CHART_URL>; each point has an embedded base64 PNG showing exact digits. Decode with node (regex label/base64), view each PNG, transcribe digits.
