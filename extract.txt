@@ -1,5 +1,1 @@
-1. Open chart.html (served from <CHART_URL>). The inline module script holds a `points` array; each point has label (D01..D12), a bucket (only used for plotting height) and an `image` data-URI PNG showing the exact revenue in digits.
-2. Run `node decode.js` to write each PNG to imgs/Dxx.png.
-3. View each image (96x33 px digit rendering) and read the number. Values are whole USD.
-4. Assignment ID is printed on the page: d56df6825d2fd15bfde42274.
-5. Write report.json with the 12 values.
+Steps: fetch <CHART_URL>; chart.html embeds a points array with base64 PNG per date showing exact digits (tooltip image). Decode each PNG (node script writing imgs/Dxx.png), read the digits visually, cross-check with bucket*5k plausibility. Assignment ID is on the page.
