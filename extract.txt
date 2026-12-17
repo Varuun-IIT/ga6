@@ -1,1 +1,4 @@
-Steps: 1) Open <CHART_URL> or chart.html. 2) The inline module script holds a points array: {label,bucket,image}; image is a base64 PNG with the exact revenue digits (bucket only drives bar height). 3) Run node extract.js to decode each PNG to imgs/Dxx.png. 4) Read the digits visually. 5) Write report.json.
+1. Fetch <CHART_URL> (or read chart.html). The inline module script holds const {type,points}={...} where each point has label (D01..D12), bucket and a base64 PNG "image" that shows the exact revenue in digits.
+2. Decode each data:image/png;base64 string to a PNG (node: Buffer.from(b64,'base64')).
+3. Read the digits in each image (visually/OCR). Values are whole USD.
+4. Assignment ID is shown on the page: d56df6825d2fd15bfde42274.
