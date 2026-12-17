@@ -1,4 +1,4 @@
-1. Open <CHART_URL> / chart.html. Values are not text: each point has an embedded base64 PNG (points[].image) showing the exact digits.
-2. Run `node dec.js` (regex out label + base64 PNG, write img/Dxx.png).
-3. Read each PNG's digits (visual read) and cross-check against the bucket (bucket*5k ~ value).
-4. Write report.json with the assignment ID shown on the page.
+1. Fetch <CHART_URL> (or read saved chart.html).
+2. In the module script, `points` is an array of {label, bucket, image}; image is a base64 PNG showing the exact value in digits.
+3. Decode each PNG (node: Buffer.from(b64,"base64") -> file) and read the digits visually.
+4. Write the 12 values (D01..D12) plus the on-page Assignment ID to report.json.
