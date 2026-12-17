@@ -1,5 +1,1 @@
-1. Open <CHART_URL> (or the saved chart.html). The page embeds a `points` array in a module script: each point has label (D01..D12), a coarse `bucket`, and an `image` data-URI PNG showing the exact revenue digits (the tooltip renders this image on hover/click/date-button).
-2. Run `node decode.js` (reads chart.html, writes img/D01.png ... img/D12.png from the base64 data URIs).
-3. View each PNG and read the 5 digits (values are whole USD, no scaling).
-4. Assignment ID is printed on the page ("Assignment ID: ...").
-5. Write report.json {"assignment": id, "values": {"D01": ..., ...}}.
+Steps: fetch <CHART_URL> (or use chart.html); the inline module script holds points[] with label and a base64 PNG per point showing the exact revenue digits. Run node extract.js to write imgs/Dxx.png, then read digits from each image (USD, whole dollars). Assignment ID is shown on the page.
