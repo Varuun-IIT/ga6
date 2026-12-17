@@ -1,1 +1,4 @@
-Steps: 1) Open <CHART_URL> page source (chart.html). 2) The inline module script holds points[] with label, bucket and a base64 PNG showing exact digits. 3) Decode each PNG (node dump.js writes imgs/Dxx.png) and read the digits. 4) Cross-check against bucket*5000 (consistent for all 12). 5) Write report.json.
+1. Open <CHART_URL>; chart.html has a canvas chart whose exact values are only given as small PNG digit images (data:image/png;base64) in the embedded `points` array (label, bucket, image).
+2. Base64-decode each image (node: Buffer.from(b64,'base64') -> img/Dxx.png) and read the digits visually.
+3. Values (USD, whole dollars): D01 47348, D02 19314, D03 23556, D04 61556, D05 83052, D06 63198, D07 80711, D08 57412, D09 59094, D10 33030, D11 30143, D12 87529.
+4. Cross-check against the coarse "bucket" heights (bucket*5k approx). Assignment ID is printed on the page.
