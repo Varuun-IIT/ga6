@@ -1,2 +1,1 @@
-Steps: open <CHART_URL> page source (chart.html). The script embeds points[] with label, bucket and a base64 PNG showing the exact value in digits.
-Run: node dec.js (decodes each PNG to imgs/Dxx.png), then read the digits visually from each image. Cross-check with bucket*5k heights.
+Steps: fetch <CHART_URL>; chart.html embeds points[] each with a label and a base64 PNG showing the exact value as digits. Decode the PNGs (regex on "label"/"image" in the script), read the digits visually. Assignment ID is shown on the page.
