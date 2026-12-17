@@ -1,3 +1,3 @@
-1. Open chart.html (fetched from <CHART_URL>); the inline module script has a points array, each with label, bucket and a base64 PNG "image".
-2. Decode each PNG (node regex on label Dnn ... image data:image/png;base64,...) to img/Dnn.png.
-3. Read the digits shown in each image (exact whole-dollar USD values).
+1. Open <CHART_URL>; chart.html embeds a points array, each with label (D01..D12) and a base64 PNG "image" showing the exact revenue digits (tooltip).
+2. Decode each PNG (regex over chart.html, base64-decode) and read the digits visually.
+3. Write values into report.json with the assignment ID shown on the page.
