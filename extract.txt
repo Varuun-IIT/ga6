@@ -1,3 +1,5 @@
-1. Open <CHART_URL> page source (chart.html). The script embeds points[] with label (D01..D12), a coarse "bucket", and a base64 PNG "image" showing the exact value in digits (shown in the tooltip on click).
-2. Decode each data:image/png;base64 string to a PNG (node: Buffer.from(b64,"base64")), view each, and read the digits.
-3. Sanity check: value/5000 ~ bucket for every point. Week 1 = D01-D06, Week 2 = D07-D12. Values are whole USD.
+1. Open <CHART_URL> and save the HTML. The inline module script holds a `points` array (12 dates D01-D12, 6 per week).
+2. Each point has a base64 PNG ("image") that renders the exact revenue digits (shown as the tooltip on click).
+3. Decode each PNG (decode.js: `mkdir imgs; node decode.js`), view it, and read the 5-digit number.
+4. Cross-check against bar height (bucket*5000/13 ~ value): all consistent.
+5. Write report.json with the assignment ID shown on the page.

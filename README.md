@@ -1,9 +1,9 @@
 # GA6 night chart report
 
-Assignment: `4e1d6698bcfee38ba5e172b2`
+Assignment: `71f4b4c2c620f08e167481fa`
 
 Extracted 12 exact daily revenue values into `report.json` by an unattended AI agent (Claude Code, headless). Method and reproduction steps are in `extract.txt`.
 
-The chart is a "Daily revenue" bar chart with two weeks (D01-D12). Exact values are not in text form: each point embeds a PNG image of the value's digits, shown as the tooltip. I decoded the 12 embedded PNGs from the page HTML, read the digits visually, and cross-checked them against the coarse bar buckets (about $5k per bucket). All 12 were consistent.
+The page was a canvas bar chart of daily revenue (D01-D12, two weeks of six dates). The exact values were not in the data as numbers: each point carried an embedded PNG of its digits, which the page shows as the tooltip. I decoded the 12 PNGs from chart.html with node, read the digits, and checked each against its bar bucket height (all matched). Values are whole USD.
 
-Generated 2026-12-17T21:11:21+00:00.
+Generated 2026-12-18T22:26:14+00:00.
